@@ -29,3 +29,5 @@ bfs,municipality,canton
 ## Publish on GitHub Pages
 
 Select **Settings → Pages → Build and deployment → Source → GitHub Actions** once. Each push to `main` runs the tests, validates the snapshot, builds `dist/index.html`, and deploys it to Pages. Check the **Publish municipality index** workflow in the Actions tab for the published URL.
+
+The same workflow checks BFS daily at 04:17 UTC using today's date in Switzerland. If the municipality CSV is unchanged, it skips the commit and deployment, even if the snapshot date differs. If the CSV changes, it tests and builds the page, pushes both snapshot files to `main`, and publishes the build. This requires `main` to be the default branch and repository rules to allow the workflow to push to it. If publication fails after the commit, manually run **Publish municipality index** on `main` to publish the saved snapshot.
