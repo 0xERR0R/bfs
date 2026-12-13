@@ -1,4 +1,5 @@
-const records = JSON.parse(document.querySelector('#dataset').textContent);
+const records = JSON.parse(document.querySelector('#dataset').textContent)
+  .map(([bfs, municipality, canton]) => ({ bfs, municipality, canton }));
 const query = document.querySelector('#query');
 const results = document.querySelector('#results');
 const statusLine = document.querySelector('#status');
