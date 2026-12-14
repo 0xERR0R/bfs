@@ -1,5 +1,6 @@
 import csv
 import json
+import shutil
 from pathlib import Path
 from string import Template
 
@@ -26,5 +27,5 @@ def render(data):
 
 if __name__ == '__main__':
     page = render(Path('data'))
-    Path('dist').mkdir(exist_ok=True)
+    shutil.copytree('web/public', 'dist', dirs_exist_ok=True)
     Path('dist/index.html').write_text(page, encoding='utf-8')
