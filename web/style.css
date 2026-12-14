@@ -1,7 +1,20 @@
 :root { color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; background: #141719; color: #f3f2ec; }
 * { box-sizing: border-box; }
 body { margin: 0; border-top: 4px solid #ff756b; height: 100vh; height: 100dvh; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.content { overflow: auto; }
+.content { grid-area: 1 / 1; z-index: 1; overflow: auto; }
+body::before {
+  content: "";
+  grid-area: 1 / 1;
+  pointer-events: none;
+  mask-image: radial-gradient(circle, black 1px, transparent 1.5px);
+  mask-size: 6px 6px;
+  /* Switzerland, simplified from Natural Earth 1:50m country boundaries. */
+  opacity: .2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 315 210'%3E%3Cpath fill='%23ff756b' d='M246,33 253,38 252,46 247,58 244,68 243,75 244,79 253,79 261,81 268,84 270,87 270,91 279,96 288,100 291,99 303,87 307,89 310,95 310,99 306,112 306,118 309,123 308,130 297,129 292,123 285,125 281,137 289,160 284,162 282,161 275,149 271,148 264,150 254,155 250,155 247,154 244,150 240,137 231,135 228,137 228,156 225,163 212,180 211,187 214,197 208,202 204,199 203,193 196,185 199,179 198,177 186,174 174,160 173,157 173,142 172,140 168,140 163,145 159,151 148,159 151,166 151,169 142,183 128,193 111,187 106,191 97,194 84,197 79,195 76,192 72,183 68,180 59,168 62,157 59,148 60,144 58,143 46,141 36,142 29,146 22,153 25,160 20,166 13,170 7,171 5,170 5,164 13,157 15,151 15,147 11,142 11,139 18,124 35,109 37,92 38,90 49,85 54,79 72,58 75,53 74,50 69,49 68,46 73,40 78,36 84,36 86,40 89,42 98,42 103,39 107,34 108,30 117,26 122,28 138,29 149,27 156,24 165,24 172,26 175,24 181,23 182,21 180,19 174,20 171,19 170,16 172,12 177,8 182,7 185,8 192,15 197,13 202,19 223,18 235,25Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center 70%;
+  background-size: 94% 94%;
+}
 main { max-width: 48rem; margin: auto; padding: 2rem clamp(1.2rem,4vw,3rem); }
 header, #status { font: .84rem/1.6 ui-monospace, monospace; }
 header { display: flex; align-items: center; gap: .75rem; letter-spacing: .1em; }
@@ -10,13 +23,16 @@ section { margin-top: clamp(3rem,10vh,7rem); }
 h1 span { color: #ff958c; }
 h1 { margin: 0; font-size: clamp(2.6rem,7vw,4.6rem); line-height: 1; letter-spacing: -.06em; }
 .intro, footer, #status { color: #b7c0bf; }
-.intro { max-width: 33rem; margin: 1.2rem 0 2.4rem; }
+.intro { margin: 1.2rem 0 2.4rem; }
 label { display: block; font-weight: 650; margin-bottom: .5rem; }
-input { width: 100%; padding: 1rem; border: 1px solid #77847f; border-radius: .45rem; background: #222828; color: inherit; font: inherit; font-size: 1.15rem; }
+input { width: 100%; padding: 1rem; border: 1px solid #77847f; border-radius: .45rem; color: inherit; font: inherit; font-size: 1.15rem; }
 input::placeholder { color: #b2bcb8; }
 :focus-visible { outline: 3px solid #ff958c; outline-offset: 3px; }
 ul { margin: 0; padding: 0; list-style: none; }
-li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid #38403d; }
+input, #status, #results { background: rgb(20 23 25 / 55%); }
+#status, #results { padding-inline: 1rem; }
+li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .8rem 0; }
+li + li { border-top: 1px solid #38403d; }
 li span { overflow-wrap: anywhere; }
 li b { color: #ffc2ba; font: 600 1.25rem/1.4 ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 footer { border-top: 1px solid #38403d; padding: .5rem 1rem; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .2rem .75rem; font-size: .75rem; line-height: 1.35; }
