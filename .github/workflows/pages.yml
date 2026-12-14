@@ -17,33 +17,26 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    outputs:
-      publish: ${{ steps.refresh.outputs.unchanged != 'true' }}
     steps:
       - uses: actions/checkout@v4
       - name: Refresh BFS snapshot
-        id: refresh
-        if: github.event_name == 'schedule'
+        run: make update-data
+      - run: make test
+      - run: make build
+      - name: Save snapshot if municipalities changed
+        if: github.ref == 'refs/heads/main'
         run: |
-          make update-data
           if git diff --quiet -- data/municipalities.csv; then
-            echo 'unchanged=true' >> "$GITHUB_OUTPUT"
+            exit 0
           fi
-      - if: steps.refresh.outputs.unchanged != 'true'
-        run: make test && make build
-      - name: Save updated snapshot
-        if: github.event_name == 'schedule' && steps.refresh.outputs.unchanged != 'true'
-        run: |
           git add -- data/municipalities.csv data/snapshot.json
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update BFS municipality snapshot'
           git push origin HEAD:main
       - uses: actions/upload-pages-artifact@v3
-        if: steps.refresh.outputs.unchanged != 'true'
         with:
           path: dist
   deploy:
     needs: build
-    if: needs.build.outputs.publish == 'true'
     runs-on: ubuntu-latest
     permissions:
       pages: write
